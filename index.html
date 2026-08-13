@@ -279,19 +279,19 @@
         .tab {
             display: none;
             opacity: 0;
-            transform: none;
+            transform: translateY(6px);
             min-width: 0;
             contain: layout paint;
         }
 
         .tab.on {
             display: block;
-            animation: tabEnter .14s ease-out both;
+            animation: tabEnter .22s ease-out both;
         }
 
         @keyframes tabEnter {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -693,9 +693,9 @@
         function r0() { $('t0').innerHTML = '<div class="g3">' + [["365", "months"], ["69", "variables"], ["9", "RBI files"], ["21", "interactive"], ["30+", "checks"], ["3", "LLMs"]].map(function (k) { return '<div class="kpi"><div class="v">' + k[0] + '</div><div class="l">' + k[1] + '</div></div>'; }).join('') + '</div><div class="card"><h2>Live Architecture</h2><div class="arch-controls"><button id="ap">⏸ Pause</button> <button id="asp">⏭ Step</button> <button id="asv">Speed 1×</button> <button id="ar">↺ Reset</button></div>' + '<div class="arch-scroll">' + archSVG() + '</div>' + '<div class="note" id="ndet">Click any node.</div></div>'; $('ap').onclick = function () { playing = !playing; $('ap').textContent = playing ? '⏸ Pause' : '▶ Play'; }; $('asp').onclick = aStep; $('asv').onclick = function () { speed = (speed === 1 ? 2 : speed === 2 ? 4 : 1); $('asv').textContent = 'Speed ' + speed + '×'; }; $('ar').onclick = function () { ASTEP = 0; for (var z = 0; z < NODES.length; z++) { var nn = $('n' + z); if (nn) nn.classList.remove('act'); } for (var z2 = 0; z2 < EDGES.length; z2++) { var ee = $('e' + z2); if (ee) ee.classList.remove('on'); } var ef = $('efb'), ea = $('eadj'); if (ef) ef.classList.remove('on'); if (ea) ea.classList.remove('on'); var nd = $('ndet'); if (nd) nd.innerHTML = 'Click any node.'; }; var ns = document.querySelectorAll('.node'), i; for (i = 0; i < ns.length; i++) { ns[i].onclick = function () { aShow(+this.getAttribute('data-i')); }; } initPulse(); setInterval(function () { if (activeTab === 0) aStep(); }, 900); }
         function r1() { $('t1').innerHTML = '<div class="card"><h2>Timeline</h2><div id="tl" style="height:380px"></div>' + rat("30-year ECG; toggle event bands; hover; zoom.") + '<div id="i1"></div></div>'; $('i1').innerHTML = impact(); var s = [{ name: 'GST', data: gst, smooth: true }, { name: 'Credit YoY', data: credit, yAxisIndex: 1, smooth: true }, { name: 'USD/INR', data: usd, yAxisIndex: 1, smooth: true }]; var o = base(); o.series = s.map(function (x) { x.type = 'line'; x.showSymbol = false; x.markArea = { silent: true, data: bandsArr() }; return x; }); mk('tl', o, 380); }
         var EXC = [
-            ["x1", "1 Coverage matrix", function () { var cov = GO('cov'); var dd = []; (cov.rows || []).forEach(function (row, i) { (cov.e || []).forEach(function (e, j) { dd.push([j, i, row[e]]); }); }); return { tooltip: {}, grid: { top: 10, left: 70, right: 10, bottom: 40 }, xAxis: { type: 'category', data: cov.e || [] }, yAxis: { type: 'category', data: (cov.rows || []).map(function (r) { return r.v; }) }, visualMap: { min: 0, max: 100, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: ['#3b1d1d', '#c9a24b', '#7fa88c'] }, textStyle: { color: '#93a4bd', fontSize: 8 } }, series: [{ type: 'heatmap', data: dd, label: { show: true, fontSize: 8, color: '#e8eef7' } }] }; }, "Which eras trust which series."],
+            ["x1", "1 Coverage matrix", function () { var cov = GO('cov'); var dd = []; (cov.rows || []).forEach(function (row, i) { (cov.e || []).forEach(function (e, j) { dd.push([j, i, row[e]]); }); }); return { tooltip: {}, grid: { top: 10, left: 70, right: 10, bottom: 40 }, xAxis: { type: 'category', data: cov.e || [] }, yAxis: { type: 'category', data: (cov.rows || []).map(function (r) { return r.v; }) }, visualMap: { min: 0, max: 100, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: ['#172a5a', '#315f8f', '#c9a24b', '#e3a64b', '#9e4b3d'] }, textStyle: { color: '#93a4bd', fontSize: 8 } }, series: [{ type: 'heatmap', data: dd, label: { show: true, fontSize: 8, color: '#e8eef7' } }] }; }, "Which eras trust which series."],
             ["x2", "2 Maturity wall", function () { var w = GO('wall'); return { tooltip: {}, grid: { top: 20, left: 50, right: 10, bottom: 30 }, xAxis: { type: 'category', data: w.y || [] }, yAxis: { type: 'value' }, series: [{ type: 'bar', data: w.a || [], itemStyle: { color: '#c96f4a', borderRadius: [4, 4, 0, 0] } }] }; }, "When the government must refinance."],
-            ["x3", "3 Correlation heatmap", function () { var c = GO('corr'); var dd = []; (c.m || []).forEach(function (row, i) { row.forEach(function (v, j) { dd.push([j, i, v]); }); }); return { tooltip: {}, grid: { top: 10, left: 60, right: 10, bottom: 60 }, xAxis: { type: 'category', data: c.v || [], axisLabel: { rotate: 40 } }, yAxis: { type: 'category', data: c.v || [] }, visualMap: { min: -1, max: 1, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: ['#e05252', '#f5f0e6', '#7fa88c'] }, textStyle: { color: '#93a4bd', fontSize: 8 } }, series: [{ type: 'heatmap', data: dd, label: { show: true, fontSize: 8 } }] }; }, "Which levers move together."],
+            ["x3", "3 Correlation heatmap", function () { var c = GO('corr'); var dd = []; (c.m || []).forEach(function (row, i) { row.forEach(function (v, j) { dd.push([j, i, v]); }); }); return { tooltip: {}, grid: { top: 10, left: 60, right: 10, bottom: 60 }, xAxis: { type: 'category', data: c.v || [], axisLabel: { rotate: 40 } }, yAxis: { type: 'category', data: c.v || [] }, visualMap: { min: -1, max: 1, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: ['#3f6fb6', '#7fa8c9', '#d8dce2', '#d7b35a', '#b85c4a'] }, textStyle: { color: '#93a4bd', fontSize: 8 } }, series: [{ type: 'heatmap', data: dd, label: { show: true, fontSize: 8 } }] }; }, "Which levers move together."],
             ["x4", "4 GST pulse + events", function () { var o = base(); o.series = [{ name: 'GST', type: 'line', data: gst, smooth: true, showSymbol: false, markArea: { silent: true, data: bandsArr() }, areaStyle: { opacity: .12 } }, { name: 'YoY', type: 'line', data: gstY, yAxisIndex: 1, smooth: true, showSymbol: false }]; return o; }, "Sales register; April spike = billing season."],
             ["x5", "5 Seasonality", function () { return { tooltip: {}, grid: { top: 20, left: 60, right: 10, bottom: 30 }, xAxis: { type: 'category', data: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'] }, yAxis: { type: 'value' }, series: [{ type: 'boxplot', data: G('box'), itemStyle: { color: '#7fa88c', borderColor: '#c9a24b' } }] }; }, "This Diwali vs last Diwali."],
             ["x6", "6 Credit vs deposits", function () { var o = base(); o.series = [{ name: 'Credit', type: 'line', data: credit, smooth: true, showSymbol: false, markArea: { silent: true, data: bandsArr() } }, { name: 'Dep', type: 'line', data: dep, smooth: true, showSymbol: false }, { name: 'Gap', type: 'line', data: (credit.length && dep.length) ? credit.map(function (v, i) { return v != null && dep[i] != null ? v - dep[i] : null; }) : [], yAxisIndex: 1, areaStyle: { opacity: .15 }, showSymbol: false }]; return o; }, "Spending > salary = borrow."],
@@ -790,42 +790,7 @@
         function adj() { return (GO('ml').base || []).map(function (v) { return v * (1 + ((GO('ml').eC || 0) * SC.credit + (GO('ml').eU || 0) * SC.usd) / 100); }); }
         function r5() { var mp = GO('ml').mape || { m1: 0, m2: 0, m3: 0 }; $('t5').innerHTML = '<div class="card"><h2>ML Test-Bench</h2><div class="g3">' + Object.keys(mp).map(function (k) { return '<div class="kpi"><div class="v">' + (100 - mp[k]).toFixed(1) + '</div><div class="l">' + { m1: 'Naive', m2: 'Trend', m3: 'Ridge' }[k] + '</div></div>'; }).join('') + '</div><div id="race" style="height:260px"></div><div id="fc" style="height:300px"></div><div class="note" id="fn"></div>' + rat("Grade then stress-test.") + '<div id="i5"></div></div>'; $('i5').innerHTML = impact(); mk('race', { grid: { top: 10, left: 100, right: 30, bottom: 20 }, xAxis: { type: 'value', max: 100 }, yAxis: { type: 'category', data: ['Naive', 'Trend', 'Ridge'] }, series: [{ type: 'bar', data: [100 - mp.m1, 100 - mp.m2, 100 - mp.m3], itemStyle: { color: '#c9a24b', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'right', color: '#e6c476', fontSize: 9 } }] }, 260); var f = adj(); mk('fc', { tooltip: { trigger: 'axis' }, legend: { bottom: 0, textStyle: { color: '#93a4bd', fontSize: 9 } }, grid: { top: 30, left: 60, right: 10, bottom: 40 }, xAxis: { type: 'category', data: ['+1', '+2', '+3', '+4', '+5', '+6'] }, yAxis: { type: 'value', scale: true }, series: [{ name: 'Fcst', type: 'line', data: f, smooth: true, lineStyle: { color: '#c9a24b', width: 3 } }, { name: 'CI+', type: 'line', data: f.map(function (v) { return v + (GO('ml').ci || 0); }), lineStyle: { opacity: .35, color: '#7fa88c' }, symbol: 'none' }, { name: 'CI-', type: 'line', data: f.map(function (v) { return v - (GO('ml').ci || 0); }), lineStyle: { opacity: .35, color: '#7fa88c' }, symbol: 'none', areaStyle: { color: 'rgba(201,162,75,.15)' } }] }, 300); var fn = $('fn'); if (fn) fn.innerHTML = 'M+1 ~ Rs' + Math.round(f[0] || 0).toLocaleString('en-IN') + ' Cr (CI +-' + (GO('ml').ci || 0) + ').'; }
         var SERIES = { 'GST YoY': gstY, 'Credit YoY': credit, 'USD YoY': usdY, 'CPI': cpi, 'WPI': wpi, 'TB364': tb364, 'Spread': spread };
-        function r6() {
-            var keys = Object.keys(SERIES);
-            $('t6').innerHTML = '<div class="card"><h2>Analysis Lab</h2><div class="g2"><div><select id="la">' + keys.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select> vs <select id="lb">' + keys.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><div id="lag" style="height:260px"></div><div class="note" id="lagn"></div></div><div><input type="range" id="rw" min="12" max="60" step="6" value="24"> <select id="ra">' + keys.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select> x <select id="rb">' + keys.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><div id="roll" style="height:260px"></div></div></div>' + rat("Who leads whom; when it breaks.") + '</div>';
-            $('la').value = 'USD YoY'; $('lb').value = 'CPI'; $('ra').value = 'Credit YoY'; $('rb').value = 'GST YoY';
-
-            function lagOption() {
-                var a = SERIES[$('la').value], b = SERIES[$('lb').value], ls = [], vs = [], L;
-                for (L = -12; L <= 12; L++) { ls.push((L > 0 ? '+' : '') + L); vs.push(+pearson(a, shiftA(b, L)).toFixed(2)); }
-                var pk = vs.indexOf(Math.max.apply(null, vs.map(Math.abs)));
-                return { grid: { top: 20, left: 40, right: 10, bottom: 30 }, xAxis: { type: 'category', data: ls }, yAxis: { type: 'value', min: -1, max: 1 }, animation: true, animationDurationUpdate: 220, animationEasingUpdate: 'cubicOut', series: [{ type: 'bar', data: vs, itemStyle: { color: function (p) { return p.dataIndex === pk ? '#c9a24b' : '#3b4a7a'; }, borderRadius: [4, 4, 0, 0] } }] };
-            }
-            function lagDraw() {
-                var a = SERIES[$('la').value], b = SERIES[$('lb').value], ls = [], vs = [], L;
-                for (L = -12; L <= 12; L++) { ls.push((L > 0 ? '+' : '') + L); vs.push(+pearson(a, shiftA(b, L)).toFixed(2)); }
-                var pk = vs.indexOf(Math.max.apply(null, vs.map(Math.abs)));
-                var o = lagOption();
-                if (!CH['lag']) mk('lag', o, 260); else CH['lag'].setOption(o, { notMerge: false, lazyUpdate: false, silent: true });
-                var lg = $('lagn'); if (lg) lg.innerHTML = 'Peak lag ' + ls[pk] + ' (corr ' + vs[pk] + ').';
-            }
-            function rollOption() {
-                var w = +$('rw').value, a = SERIES[$('ra').value], b = SERIES[$('rb').value], r = [], i;
-                for (i = 0; i < a.length; i++) { r.push(i < w ? null : +pearson(a.slice(i - w, i), b.slice(i - w, i)).toFixed(2)); }
-                return { tooltip: { trigger: 'axis' }, grid: { top: 20, left: 40, right: 10, bottom: 40 }, xAxis: { type: 'category', data: M, axisLabel: { show: false } }, yAxis: { type: 'value', min: -1, max: 1 }, dataZoom: [{ type: 'inside' }], animation: true, animationDurationUpdate: 220, animationEasingUpdate: 'cubicOut', series: [{ type: 'line', data: r, showSymbol: false, lineStyle: { color: '#7fa88c', width: 2 }, smooth: true }] };
-            }
-            function rollDraw() {
-                var o = rollOption();
-                if (!CH['roll']) mk('roll', o, 260); else CH['roll'].setOption(o, { notMerge: false, lazyUpdate: false, silent: true });
-            }
-            var rollRAF = 0;
-            function smoothRollDraw() {
-                if (rollRAF) cancelAnimationFrame(rollRAF);
-                rollRAF = requestAnimationFrame(function () { rollRAF = 0; rollDraw(); });
-            }
-            $('la').onchange = lagDraw; $('lb').onchange = lagDraw; $('ra').onchange = rollDraw; $('rb').onchange = rollDraw; $('rw').oninput = smoothRollDraw;
-            lagDraw(); rollDraw();
-        }
+        function r6() { $('t6').innerHTML = '<div class="card"><h2>Analysis Lab</h2><div class="g2"><div><select id=la>' + Object.keys(SERIES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select> vs <select id=lb>' + Object.keys(SERIES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><div id="lag" style="height:260px"></div><div class="note" id="lagn"></div></div><div><input type=range id=rw min=12 max=60 step=6 value=24> <select id=ra>' + Object.keys(SERIES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select> x <select id=rb>' + Object.keys(SERIES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><div id="roll" style="height:260px"></div></div></div>' + rat("Who leads whom; when it breaks.") + '</div>'; $('la').value = 'USD YoY'; $('lb').value = 'CPI'; $('ra').value = 'Credit YoY'; $('rb').value = 'GST YoY'; function lagDraw() { var a = SERIES[$('la').value], b = SERIES[$('lb').value], ls = [], vs = [], L; for (L = -12; L <= 12; L++) { ls.push((L > 0 ? '+' : '') + L); vs.push(+pearson(a, shiftA(b, L)).toFixed(2)); } var pk = vs.indexOf(Math.max.apply(null, vs.map(Math.abs))); mk('lag', { grid: { top: 20, left: 40, right: 10, bottom: 30 }, xAxis: { type: 'category', data: ls }, yAxis: { type: 'value', min: -1, max: 1 }, series: [{ type: 'bar', data: vs, itemStyle: { color: function (p) { return p.dataIndex === pk ? '#c9a24b' : '#3b4a7a'; }, borderRadius: [4, 4, 0, 0] } }] }, 260); var lg = $('lagn'); if (lg) lg.innerHTML = 'Peak lag ' + ls[pk] + ' (corr ' + vs[pk] + ').'; } function rollDraw() { var w = +$('rw').value, a = SERIES[$('ra').value], b = SERIES[$('rb').value], r = [], i; for (i = 0; i < a.length; i++) { r.push(i < w ? null : +pearson(a.slice(i - w, i), b.slice(i - w, i)).toFixed(2)); } mk('roll', { tooltip: { trigger: 'axis' }, grid: { top: 20, left: 40, right: 10, bottom: 40 }, xAxis: { type: 'category', data: M, axisLabel: { show: false } }, yAxis: { type: 'value', min: -1, max: 1 }, dataZoom: [{ type: 'inside' }], series: [{ type: 'line', data: r, showSymbol: false, lineStyle: { color: '#7fa88c', width: 2 }, smooth: true }] }, 260); } $('la').onchange = lagDraw; $('lb').onchange = lagDraw; $('ra').onchange = rollDraw; $('rb').onchange = rollDraw; $('rw').oninput = rollDraw; lagDraw(); rollDraw(); }
         var VSYM = { 0: 'R', 1: 'G', 2: 'A' }; var UC = { 'Executive summary': [95, 80, 55], 'Charts & EDA': [90, 70, 60], 'Adversarial audit': [70, 95, 50], 'Econometric design': [75, 70, 88], 'Forecast': [40, 40, 35], 'Data lineage': [80, 90, 45] };
         function r7() { var L = GO('llm'), MOD = (L && L.models) || [], cards = '', i, v; for (i = 0; i < MOD.length; i++) { var a = MOD[i]; var vs = ''; for (v = 0; v < (a.v || []).length; v++) { vs += '<span class="chip ' + (a.v[v] === 1 ? 'g' : a.v[v] === 2 ? 'a' : 'r') + '">' + VSYM[a.v[v]] + '</span> '; } cards += '<div style="border-bottom:1px dashed var(--l);padding:8px 0"><b>' + a.m + '</b> ' + a.role + ' · <span class="chip ' + (a.nas >= 80 ? 'g' : 'r') + '">NAS ' + a.nas + '</span> <span class="chip a">SS ' + a.ss + '</span><div class="note">Best: ' + a.best + '<br>Watch: ' + a.watch + '</div><div style="margin:4px 0">' + vs + '</div></div>'; } $('t7').innerHTML = '<div class="card"><h2>LLM Arena</h2>' + cards + '<div class="g2"><div id="bias" style="height:260px"></div><div id="radar" style="height:260px"></div></div>' + rat("Green verified, amber rounding, red wrong.") + '</div>' + '<div class="card"><h2>LLM Playground — pick a use-case</h2><div id="ucb" style="margin:6px 0"></div><div id="pg" style="height:260px"></div><div class="note" id="pgn"></div>' + rat("Match the job to the analyst's proven strength.") + '</div>' + '<div class="card"><h2>Bias & Sensitivity</h2><div id="sens" style="height:260px"></div><div id="senst"></div><div style="margin-top:8px"><button data-fr="0">Supporter</button> <button data-fr="1">Critic</button> <button data-fr="2" class="on">Auditor</button></div><div class="note" id="frx"></div>' + rat("The selected lens changes the assessment scores and verdict wording; the underlying evidence is unchanged.") + '</div>'; mk('bias', { legend: { bottom: 0, textStyle: { color: '#93a4bd', fontSize: 9 } }, grid: { top: 10, left: 80, right: 20, bottom: 30 }, xAxis: { type: 'value', max: 100 }, yAxis: { type: 'category', data: MOD.map(function (a) { return a.m; }) }, series: [{ name: 'NAS', type: 'bar', data: MOD.map(function (a) { return a.nas; }), itemStyle: { color: '#7fa88c', borderRadius: [4, 4, 0, 0] } }, { name: '100-Hx8', type: 'bar', data: MOD.map(function (a) { return 100 - a.hal * 8; }), itemStyle: { color: '#c9a24b', borderRadius: [4, 4, 0, 0] } }] }, 260); mk('radar', { legend: { bottom: 0, textStyle: { color: '#93a4bd', fontSize: 9 } }, radar: { center: ['50%', '45%'], radius: '60%', indicator: [{ name: 'Acc', max: 100 }, { name: 'Honesty', max: 100 }, { name: 'Self-audit', max: 100 }, { name: 'Low-fric', max: 100 }, { name: 'Taylor', max: 100 }] }, series: [{ type: 'radar', data: [{ value: [93, 92, 90, 90, 90], name: 'ChatGPT' }, { value: [89, 100, 80, 60, 80], name: 'Gemini' }, { value: [44, 60, 60, 30, 20], name: 'DeepSeek' }] }] }, 260); var ucb = $('ucb'), uk = Object.keys(UC), ui = 0; uk.forEach(function (k, idx) { var b = document.createElement('button'); b.textContent = k; if (idx === 0) b.className = 'on'; b.onclick = function () { ui = idx; var bs = ucb.querySelectorAll('button'); for (var x = 0; x < bs.length; x++)bs[x].classList.toggle('on', x === idx); pgDraw(); }; ucb.appendChild(b); }); function pgDraw() { var k = uk[ui], v = UC[k]; var best = ['ChatGPT', 'Gemini', 'DeepSeek'][v.indexOf(Math.max.apply(null, v))]; mk('pg', { tooltip: {}, legend: { bottom: 0, textStyle: { color: '#93a4bd', fontSize: 9 } }, grid: { top: 10, left: 90, right: 20, bottom: 30 }, yAxis: { type: 'category', data: ['ChatGPT', 'Gemini', 'DeepSeek'] }, xAxis: { type: 'value', max: 100 }, series: [{ type: 'bar', data: v, itemStyle: { color: function (p) { return ['#7fa88c', '#c9a24b', '#9467bd'][p.dataIndex]; }, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'right', color: '#e8eef7', fontSize: 9 } }] }, 260); var n = $('pgn'); if (n) n.innerHTML = '<b style="color:var(--g2)">' + k + ':</b> recommend <b>' + best + '</b>. ' + (k === 'Forecast' ? 'All three over-fit; use VBA/naive as referee.' : 'Scores = proven strength from the audit.'); } pgDraw(); var SENS = [["GST-credit null", "Robust"], ["Taylor b", "Identification-dependent"], ["Pass-through", "Robust"], ["Naive wins", "Window-specific"], ["RECENT USD", "Proxy-dependent"]]; mk('sens', { title: { text: 'Auditor lens', left: 'center', top: 0, textStyle: { color: '#e8eef7', fontSize: 11, fontWeight: 'normal' } }, grid: { top: 10, left: 150, right: 30, bottom: 30 }, xAxis: { type: 'value', max: 100 }, yAxis: { type: 'category', data: SENS.map(function (s) { return s[0]; }), axisLabel: { fontSize: 9 } }, series: [{ type: 'bar', data: [95, 60, 90, 70, 40], itemStyle: { color: function (p) { return ['#7fa88c', '#c9a24b', '#7fa88c', '#c9a24b', '#e05252'][p.dataIndex]; }, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'right', formatter: function (p) { return SENS[p.dataIndex][1]; }, fontSize: 9, color: '#e8eef7' } }] }, 260); var st = $('senst'); if (st) st.innerHTML = '<table><tr><th>Conclusion</th><th>Verdict</th></tr>' + SENS.map(function (s) { return '<tr><td>' + s[0] + '</td><td>' + s[1] + '</td></tr>'; }).join('') + '</table>'; var FR = [
     { title: 'Supporter lens', text: 'beacon of stability; 7.4pp called healthy deepening', scores: [95, 82, 94, 86, 72], verdicts: ['Strong', 'Mostly robust', 'Strong', 'Favourable', 'Watch'] },
@@ -839,17 +804,41 @@ function frSet(i) {
     if (fx) fx.innerHTML = '<b>' + FR[i].title + ':</b> ' + FR[i].text;
     var ch = CH['sens'];
     if (ch) {
+        /* Update the existing chart in place. Never dispose/recreate or resize
+           during a lens switch: that was causing the visible jump/stutter. */
         ch.setOption({
-            title: { text: FR[i].title, left: 'center', top: 0, textStyle: { color: '#e8eef7', fontSize: 11, fontWeight: 'normal' } },
+            animation: true,
+            animationDuration: 0,
+            animationDurationUpdate: 520,
+            animationEasingUpdate: 'cubicInOut',
+            title: {
+                text: FR[i].title,
+                left: 'center',
+                top: 0,
+                textStyle: { color: '#e8eef7', fontSize: 11, fontWeight: 'normal' }
+            },
             series: [{
+                animation: true,
+                animationDurationUpdate: 520,
+                animationEasingUpdate: 'cubicInOut',
                 data: FR[i].scores,
-                label: { show: true, position: 'right', formatter: function(p) { return FR[i].verdicts[p.dataIndex]; }, fontSize: 9, color: '#e8eef7' }
+                label: {
+                    show: true,
+                    position: 'right',
+                    formatter: function(p) { return FR[i].verdicts[p.dataIndex]; },
+                    fontSize: 9,
+                    color: '#e8eef7'
+                }
             }]
         }, false, true);
-        ch.resize();
     }
     var st = $('senst');
-    if (st) st.innerHTML = '<table><tr><th>Conclusion</th><th>Verdict</th><th>Score</th></tr>' + SENS.map(function(s, j) { return '<tr><td>' + s[0] + '</td><td>' + FR[i].verdicts[j] + '</td><td>' + FR[i].scores[j] + '</td></tr>'; }).join('') + '</table>';
+    if (st) {
+        st.innerHTML = '<table><tr><th>Conclusion</th><th>Verdict</th><th>Score</th></tr>' +
+            SENS.map(function(s, j) {
+                return '<tr><td>' + s[0] + '</td><td>' + FR[i].verdicts[j] + '</td><td>' + FR[i].scores[j] + '</td></tr>';
+            }).join('') + '</table>';
+    }
 }
 var fb = document.querySelectorAll('[data-fr]');
 for (i = 0; i < fb.length; i++) { fb[i].onclick = function() { frSet(+this.getAttribute('data-fr')); }; }
